@@ -20,12 +20,14 @@ fn main() -> Result<()> {
         if let Some(command) = input.read()? {
             match command {
                 Command::Quit => break,
-                _ => { game.handle_command(command); renderer.draw(&game)?; },
+                _ => game.handle_command(command),
             }
         }
+
+        renderer.draw(&game)?;
     }
-    std::thread::sleep(std::time::Duration::from_secs(5));
-    renderer.terminate().expect("Cannot terminate!");
+    std::thread::sleep(std::time::Duration::from_secs(0));
+    renderer.terminate()?;
 
     Ok(())
 }
