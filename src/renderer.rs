@@ -17,7 +17,7 @@ impl Renderer {
 
     pub fn init(&mut self) -> Result<()> {
         //Result<()> is basically Result<T>
-        terminal::enable_raw_mode().expect("Cannot enable!");
+        terminal::enable_raw_mode()?;
 
         execute!(
             //macro
@@ -42,7 +42,7 @@ impl Renderer {
     pub fn terminate(&mut self) -> Result<()> {
         execute!(stdout(), cursor::Show, LeaveAlternateScreen)?;
 
-        terminal::disable_raw_mode().expect("Cannot disable!");
+        terminal::disable_raw_mode()?;
 
         Ok(())
     }
