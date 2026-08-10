@@ -39,6 +39,12 @@ impl Renderer {
         Ok(())
     }
 
+    pub fn clear(&mut self) -> Result<()> {
+        execute!(stdout(), Clear(ClearType::All))?;
+
+        Ok(())
+    }
+
     pub fn terminate(&mut self) -> Result<()> {
         execute!(stdout(), cursor::Show, LeaveAlternateScreen)?;
 

@@ -1,4 +1,4 @@
-use crossterm::event::{self, Event, KeyEvent, KeyCode, KeyModifiers};
+use crossterm::event::{self, Event, KeyCode};
 
 pub enum Command {
     Up,
