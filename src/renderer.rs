@@ -1,3 +1,4 @@
+use crate::game::Game;
 use crossterm::{
     cursor, execute,
     style::Print,
@@ -16,7 +17,7 @@ impl Renderer {
 
     pub fn init(&mut self) -> Result<()> {
         //Result<()> is basically Result<T>
-        terminal::enable_raw_mode();
+        terminal::enable_raw_mode().expect("Cannot enable!");
 
         execute!(
             //macro
@@ -29,8 +30,9 @@ impl Renderer {
         Ok(())
     }
 
-    pub fn draw(&mut self) -> Result<()> {
-        execute!(stdout(), cursor::MoveTo(10, 10), Print("helloooo"))?;
+    pub fn draw(&mut self, game: &Game) -> Result<()> {
+        let pos = game.position();
+        execute!(stdout(), cursor::MoveTo(pos.x, pos.y), Print("@"))?;
 
         stdout().flush()?;
 
@@ -40,7 +42,7 @@ impl Renderer {
     pub fn terminate(&mut self) -> Result<()> {
         execute!(stdout(), cursor::Show, LeaveAlternateScreen)?;
 
-        terminal::disable_raw_mode();
+        terminal::disable_raw_mode().expect("Cannot disable!");
 
         Ok(())
     }
