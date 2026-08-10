@@ -17,10 +17,10 @@ fn main() -> Result<()> {
 
     renderer.init()?;
     loop {
-        if let Some(Command) = input.read()? {
-            match Command {
+        if let Some(command) = input.read()? {
+            match command {
                 Command::Quit => break,
-                _ => { game.handle_command(Command); renderer.draw(&game)?; },
+                _ => { game.handle_command(command); renderer.draw(&game)?; },
             }
         }
     }
